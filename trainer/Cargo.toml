@@ -1,0 +1,10 @@
+[package]
+name = "butterloop-trainer"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]
+
+[dependencies]
+bullet_lib = { git = "https://github.com/jw1912/bullet", rev = "ba82af5", features = ["cuda"] }
+sfbinpack = "0.6.4"

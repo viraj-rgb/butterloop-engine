@@ -1,0 +1,24 @@
+name: Release
+on:
+  push: { tags: ["v*"] }
+permissions: { contents: write }
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - { os: ubuntu-22.04, built: butterloop, name: butterloop-linux-x64 }
+          - { os: windows-latest, built: butterloop.exe, name: butterloop-windows-x64.exe }
+    runs-on: ${{ matrix.os }}
+    env: { RUSTFLAGS: "-C target-cpu=x86-64-v3" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build, check and upload
+        shell: bash
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          cargo build --release
+          cp target/release/${{ matrix.built }} ${{ matrix.name }}
+          ./${{ matrix.name }} bench | tee bench.txt && grep -q "^537751 nodes" bench.txt
+          sha256sum ${{ matrix.name }} > ${{ matrix.name }}.sha256
+          gh release upload "${{ github.ref_name }}" ${{ matrix.name }} ${{ matrix.name }}.sha256

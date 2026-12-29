@@ -1,0 +1,16 @@
+name: Tests
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  test:
+    strategy: { matrix: { os: [ubuntu-latest, windows-latest] } }
+    runs-on: ${{ matrix.os }}
+    env: { RUSTFLAGS: "-C target-cpu=x86-64-v3" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test
+      - name: Search is unchanged
+        shell: bash
+        run: cargo run --release -- bench | tee bench.txt && grep -q "^537751 nodes" bench.txt

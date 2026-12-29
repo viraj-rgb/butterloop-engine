@@ -1,0 +1,22 @@
+[package]
+name = "butterloop"
+version = "0.1.0"
+edition = "2024"
+authors = ["Viraj Gawande"]
+description = "Butterloop, a UCI chess engine written from scratch in Rust"
+license = "MIT"
+repository = "https://github.com/viraj-rgb/butterloop-engine"
+keywords = ["chess", "engine", "uci", "nnue"]
+categories = ["games"]
+
+[lib]
+name = "butterloop"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+
+[profile.test]
+opt-level = 3
