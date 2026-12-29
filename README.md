@@ -11,7 +11,7 @@ Written from scratch in Rust by <a href="https://github.com/viraj-rgb">Viraj Gaw
 
 | | Butterloop | Stockfish 19 |
 |---|---:|---:|
-| Program size | **0.88 MB** | 103 MB |
+| Program size, Windows | **0.88 MB** | 103 MB |
 | Peak memory, 16 MB hash | **43 MB** | 325 MB |
 | Rating | about 3,400 (our estimate) | 3628 (CCRL 40/15) |
 
@@ -21,7 +21,7 @@ while staying tiny.
 ## Download
 
 Get the program for Windows or Linux from the [latest release](https://github.com/viraj-rgb/butterloop-engine/releases/latest).
-It needs a 64-bit processor with AVX2, which covers most PCs made since 2013.
+The Windows program is 0.88 MB and the Linux one 1.06 MB. Both need a 64-bit processor with AVX2, which covers most PCs made since 2013.
 
 Butterloop is an engine, so it has no board of its own. Add it to a chess program that supports UCI, such as
 [En Croissant](https://encroissant.org), [Cute Chess](https://github.com/cutechess/cutechess) or Arena, and play.
